@@ -329,16 +329,6 @@ def write_file(environ, term='bash', out_dir=None, tree_dir=None,
 
     # write the environment config files
     filename = os.path.join(out_dir, name + ext)
-    with open(filename, 'w') as f:
-        f.write(header + '\n')
-        for key, values in environ.items():
-            if key != 'default':
-                # write separator
-                f.write('#\n# {0}\n#\n'.format(key))
-                # write tree names and paths
-                for tree_name, tree_path in values.items():
-                    if tree_path.startswith(os.getenv("SAS_BASE_DIR")):
-                        f.write(cmd.format(tree_name.upper(), tree_path))
 
     # write default .version file for modules (or default for lua modules)
     default = default if default else name

@@ -516,21 +516,12 @@ def main(opts):
     if not opts.treedir:
         # look for installed python module
         mod = importlib.util.find_spec('tree')
-        if mod and mod.origin:
-            opts.treedir = os.path.dirname(mod.origin)
-        else:
-            opts.treedir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../'))
         os.environ['TREE_DIR'] = opts.treedir
 
     # get directories
     datadir = os.path.join(opts.treedir, 'data')
     etcdir = opts.path if opts.path else os.path.join(opts.treedir, 'etc')
     etcdir = check_output_dir(etcdir)
-
-    if opts.verbose:
-        print('TREE_DIR: ', opts.treedir)
-        print("Data Directory : ", datadir)
-        print('Output Directory: ', etcdir)
 
     # config files
     configs = glob.glob(os.path.join(datadir, '*.cfg'))
@@ -544,9 +535,6 @@ def main(opts):
 
     # Read and write the configuration files
     for cfgfile in configs:
-        # skip basework config
-        if 'basework' in cfgfile:
-            continue
 
         tree = get_tree(config=cfgfile)
         # create env symlinks or write out tree module/bash files

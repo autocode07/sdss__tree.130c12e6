@@ -354,9 +354,6 @@ def get_python_path():
     ''' Finds and switches to the tree python package directory '''
     # get the TREE directory
     tree_dir = os.getenv('TREE_DIR', None)
-    if not tree_dir:
-        path = os.path.dirname(os.path.abspath(__file__))
-        tree_dir = os.path.realpath(os.path.join(path, '..'))
     pypath = os.path.join(tree_dir, 'python')
 
     if pypath not in sys.path:
